@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://himanshu-vishwakarma-gh.github.io/himanshuengineeringworks/sitemap.xml
