@@ -1058,3 +1058,187 @@ img {
         transform: translateY(20px);
     }
 }
+/* Our Work Gallery (real site photos) */
+.work-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.work-filter {
+    font-family: var(--font-stack);
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    background: #fff;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.work-filter:hover {
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+}
+
+.work-filter.active {
+    background: var(--text-primary);
+    border-color: var(--text-primary);
+    color: #fff;
+}
+
+.work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 260px;
+    grid-auto-flow: dense;
+    gap: 20px;
+}
+
+.work-item {
+    position: relative;
+    border: none;
+    padding: 0;
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--bg-alt);
+    box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.05);
+    font-family: var(--font-stack);
+    text-align: left;
+}
+
+.work-item.work-wide { grid-column: span 2; }
+.work-item.work-tall { grid-row: span 2; }
+.work-item.work-hidden { display: none; }
+
+.work-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.work-item:hover img { transform: scale(1.06); }
+
+.work-meta {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 48px 22px 18px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.4s ease;
+}
+
+.work-item:hover .work-meta,
+.work-item:focus-visible .work-meta {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.work-meta strong { font-size: 1rem; }
+.work-meta span { font-size: 0.85rem; opacity: 0.85; }
+
+.work-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    transition: all 0.3s ease;
+}
+
+.work-item:hover .work-play {
+    background: var(--accent-blue);
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+@media (max-width: 768px) {
+    .work-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 180px;
+        gap: 12px;
+    }
+    .work-meta { opacity: 1; transform: none; padding: 36px 14px 12px; }
+    .work-meta strong { font-size: 0.85rem; }
+    .work-meta span { display: none; }
+}
+
+/* Lightbox */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(0, 0, 0, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox.open { display: flex; }
+
+.lightbox-figure {
+    max-width: min(92vw, 1100px);
+    max-height: 92vh;
+    text-align: center;
+}
+
+.lightbox-img,
+.lightbox-video {
+    max-width: 100%;
+    max-height: 82vh;
+    border-radius: 16px;
+    margin: 0 auto;
+}
+
+.lightbox-caption {
+    color: #fff;
+    margin-top: 16px;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.lightbox-close,
+.lightbox-nav {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.12);
+    border: none;
+    color: #fff;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-size: 1.6rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+    z-index: 2;
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover { background: var(--accent-blue); }
+
+.lightbox-close { top: 20px; right: 20px; }
+.lightbox-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.lightbox-next { right: 16px; top: 50%; transform: translateY(-50%); }
